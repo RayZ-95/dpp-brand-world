@@ -518,3 +518,11 @@
 @media(min-width:761px){.window-workspace .feature-look{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}}
 @media(min-width:761px) and (max-height:780px){.feature-look{grid-template-columns:minmax(0,22%) minmax(0,1fr)}.feature-info{gap:4px}.feature-info p{display:none}.info-row{padding-block:3px}.info-row img{width:36px;height:36px}}
 @media(max-width:760px){.feature-look{grid-template-columns:minmax(0,38%) minmax(0,1fr)}.feature-photo .look-photo{height:330px;object-fit:cover}}
+
+/* ---- version a: AI styling studio and Ask AI ---- */
+[data-version="b"] .ai{display:none!important}
+@media(min-width:761px){
+ [data-version="a"] .window-workspace{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);align-content:stretch}
+ [data-version="a"] .window-workspace .style-window{grid-column:1 / span 2}
+ [data-version="a"] .window-workspace .ask-window{grid-column:3;grid-row:2}
+}
