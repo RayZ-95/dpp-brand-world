@@ -473,3 +473,5 @@
 .piece-row:has(>img),.feature-dialog.style-view .piece-row:has(>img){display:grid;grid-template-columns:36px 1fr;gap:8px;align-items:start}
 .piece-row .dot{display:none}
 .profile-button{padding:4px;gap:0}
+.brand-looks{flex:none;display:block;padding:6px 2px 0;font-size:.78rem;font-weight:620;text-decoration:none;color:#253134}
+.brand-looks:hover{text-decoration:underline}
