@@ -2,7 +2,7 @@
 'use strict';
 const products = {
  shirt: {
-  id:'CS2026101', name:'Black Camp-Collar Shirt', line:'Technical Camp-Collar Shirt', color:'Black', price:'$220', weight:'265g',
+  id:'CS2026101', name:'Black Camp-Collar Shirt', line:'Technical Camp-Collar Shirt', color:'Black', price:'$1,150', weight:'265g',
   overview:'A camp-collar short-sleeve shirt with a chest patch pocket, a vertical zip pocket, and mesh under the shoulder. Metal snaps on the placket — for summer in the city or just outside it.',
   materials:['Shell: 70d stretch nylon plain weave, DWR','Mesh: 100% recycled polyester','Snaps and zip: YKK, matte black'],
   origin:{fabric:'Japan',dye:'Japan',made:'China'},
@@ -14,7 +14,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  bermuda: {
-  id:'BS2026102', name:'Navy Cargo Bermuda', line:'Asymmetric Technical Bermuda Shorts', color:'Navy · Slate panel', price:'$260', weight:'340g',
+  id:'BS2026102', name:'Navy Cargo Bermuda', line:'Asymmetric Technical Bermuda Shorts', color:'Navy · Slate panel', price:'$1,280', weight:'340g',
   overview:'Below-knee cargo bermudas. A slate panel cuts across the left leg, a cargo zip sits on the right, and a webbing buckle adjusts the waist. Reflective piping follows the seams.',
   materials:['Shell: 4-way stretch nylon twill, DWR','Panel: recycled polyester ripstop','Belt: recycled nylon webbing · aluminium buckle'],
   origin:{fabric:'China',dye:'China',made:'Vietnam'},
@@ -26,7 +26,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  vest: {
-  id:'VT2026103', name:'Charcoal Utility Vest', line:'Charcoal Utility Vest', color:'Charcoal', price:'$280', weight:'390g',
+  id:'VT2026103', name:'Charcoal Utility Vest', line:'Charcoal Utility Vest', color:'Charcoal', price:'$1,450', weight:'390g',
   overview:'A stand-collar utility vest. Mesh sits under the shoulder overlay, four zip pockets run chest to hem, and drawcords sit at the sides. Reflective tape outlines pockets and seams.',
   materials:['Shell: 3-layer nylon softshell','Mesh: 100% recycled polyester','Cords and toggles: recycled nylon'],
   origin:{fabric:'Korea',dye:'Korea',made:'China'},
@@ -38,7 +38,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  top: {
-  id:'TP2026104', name:'Ivory Zip Top', line:'Ivory Cobalt Zip-Collar Tech Top', color:'Ivory · Navy · Cobalt', price:'$190', weight:'210g',
+  id:'TP2026104', name:'Ivory Zip Top', line:'Ivory Cobalt Zip-Collar Tech Top', color:'Ivory · Navy · Cobalt', price:'$980', weight:'210g',
   overview:'A half-zip stand-collar short-sleeve top. Navy and cobalt panels on the shoulders, a horizontal zip pocket on the right chest, and side vents at the hem.',
   materials:['Shell: recycled polyester pique, UPF 40','Panel: stretch polyester','Zip: YKK, silver'],
   origin:{fabric:'Taiwan',dye:'Taiwan',made:'China'},
@@ -50,7 +50,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  shorts: {
-  id:'TS2026105', name:'Graphite Trail Shorts', line:'Graphite Trail Shorts', color:'Graphite · Cobalt', price:'$170', weight:'180g',
+  id:'TS2026105', name:'Graphite Trail Shorts', line:'Graphite Trail Shorts', color:'Graphite · Cobalt', price:'$890', weight:'180g',
   overview:'Two-layer trail shorts. Graphite shell with cobalt side panels and reflective hem piping; a black liner underneath. Drawcord waist and a small zip at the back.',
   materials:['Outer: recycled polyester ripstop, DWR','Liner: recycled nylon · elastane','Drawcord: recycled polyester'],
   origin:{fabric:'Taiwan',dye:'Taiwan',made:'Vietnam'},
@@ -62,7 +62,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  trousers: {
-  id:'HT2026106', name:'Stone Convertible Trousers', line:'Stone Gray Convertible Hiking Trousers', color:'Stone Gray', price:'$300', weight:'420g',
+  id:'HT2026106', name:'Stone Convertible Trousers', line:'Stone Gray Convertible Hiking Trousers', color:'Stone Gray', price:'$1,650', weight:'420g',
   overview:'Hiking trousers that zip off at the knee. Webbing buckle at the waist, a cargo zip on the right thigh, and drawcords at the hem. Cobalt zipper pulls stay usable in gloves.',
   materials:['Shell: stretch nylon twill, DWR','Knee zip: YKK two-way','Belt: recycled nylon webbing · aluminium buckle'],
   origin:{fabric:'China',dye:'China',made:'China'},
@@ -74,7 +74,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  'w-bootcut': {
-  id:'WT2026201', name:'Graphite Soft-Bootcut Trousers', line:'Graphite High-Waist Soft-Bootcut Performance Trousers', color:'Graphite', price:'$240', weight:'310g',
+  id:'WT2026201', name:'Graphite Soft-Bootcut Trousers', line:'Graphite High-Waist Soft-Bootcut Performance Trousers', color:'Graphite', price:'$1,250', weight:'310g',
   overview:'High-waist soft-bootcut performance trousers. A hidden zip in the wide waistband, a close zip on the right thigh, and pale-grey reflective stitching on the seams.',
   materials:['Shell: recycled nylon · elastane 4-way knit, matte brushed','Waistband: double-layer high-stretch knit','Zip: YKK, matte'],
   origin:{fabric:'Taiwan',dye:'Taiwan',made:'China'},
@@ -86,7 +86,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  'w-leggings': {
-  id:'WL2026202', name:'Espresso 7/8 Leggings', line:'Espresso Sculpted 7/8 Performance Leggings', color:'Espresso · Grey panel', price:'$150', weight:'220g',
+  id:'WL2026202', name:'Espresso 7/8 Leggings', line:'Espresso Sculpted 7/8 Performance Leggings', color:'Espresso · Grey panel', price:'$850', weight:'220g',
   overview:'Sculpted 7/8 leggings. Grey side panels run from waist to calf, close zip pockets sit on both thighs, and a small zip sits at the back of the waistband.',
   materials:['Shell: recycled polyester · elastane high-density knit','Panel: recycled nylon · elastane','Zip: YKK, silver'],
   origin:{fabric:'Taiwan',dye:'Taiwan',made:'Vietnam'},
@@ -98,7 +98,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  'w-zipneck': {
-  id:'WZ2026203', name:'Ivory Cobalt Zip-Neck', line:'Ivory Cobalt Performance Zip-Neck Top', color:'Ivory · Cobalt · Grey', price:'$180', weight:'240g',
+  id:'WZ2026203', name:'Ivory Cobalt Zip-Neck', line:'Ivory Cobalt Performance Zip-Neck Top', color:'Ivory · Cobalt · Grey', price:'$980', weight:'240g',
   overview:'A half-zip stand-collar long-sleeve. Cobalt at the shoulder and side, a dark-grey breathable panel under the arm, a vertical zip on the left chest, and reflective stitching at the elbow.',
   materials:['Shell: recycled polyester brushed knit, fleece inside','Panel: stretch polyester','Zip: YKK, silver'],
   origin:{fabric:'Taiwan',dye:'Taiwan',made:'China'},
@@ -110,7 +110,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  'w-jacket': {
-  id:'WJ2026204', name:'Ivory Lilac Training Jacket', line:'Ivory Lilac-Panel Zip Training Jacket', color:'Ivory · Lilac', price:'$260', weight:'330g',
+  id:'WJ2026204', name:'Ivory Lilac Training Jacket', line:'Ivory Lilac-Panel Zip Training Jacket', color:'Ivory · Lilac', price:'$1,850', weight:'330g',
   overview:'A slim stand-collar training jacket. Lilac panels run from chest to sleeve, pale-grey stitching follows the waist seams, two hidden zip pockets sit at the sides, and the cuffs have thumb holes.',
   materials:['Shell: recycled nylon · elastane brushed knit','Panel: recycled polyester · elastane','Zip: YKK, silver, two-way'],
   origin:{fabric:'Korea',dye:'Korea',made:'China'},
@@ -122,7 +122,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  'w-skort': {
-  id:'WS2026205', name:'Ivory Technical Skort', line:'Ivory Technical Wrap Skort', color:'Ivory · Navy liner', price:'$210', weight:'260g',
+  id:'WS2026205', name:'Ivory Technical Skort', line:'Ivory Technical Wrap Skort', color:'Ivory · Navy liner', price:'$1,080', weight:'260g',
   overview:'An asymmetric wrap skort. A crisp ivory shell, pleated on the right, a vertical zip with a cobalt pull on the left, and an adjustable webbing buckle. Navy liner shorts underneath.',
   materials:['Outer: recycled polyester · elastane twill, DWR','Liner: recycled nylon · elastane','Belt: recycled polyester webbing · aluminium buckle'],
   origin:{fabric:'China',dye:'China',made:'China'},
@@ -134,7 +134,7 @@ const products = {
   auth:{status:'Verified',owner:'Brand stock · unsold',since:'2026-03-02',transfers:0}
  },
  'w-vest': {
-  id:'WV2026206', name:'Oxblood Technical Vest', line:"Women's Oxblood Technical Vest", color:'Oxblood', price:'$250', weight:'300g',
+  id:'WV2026206', name:'Oxblood Technical Vest', line:"Women's Oxblood Technical Vest", color:'Oxblood', price:'$1,380', weight:'300g',
   overview:'A women\'s stand-collar softshell vest. Mesh under the shoulder overlay, a vertical zip on the chest, two angled zips at the waist, and pale-grey reflective stitching on the seams.',
   materials:['Shell: 3-layer nylon softshell, DWR','Mesh: 100% recycled polyester','Zip: YKK, silver, two-way'],
   origin:{fabric:'Korea',dye:'Korea',made:'China'},
