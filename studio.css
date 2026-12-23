@@ -522,7 +522,6 @@
 /* ---- version a: AI styling studio and Ask AI ---- */
 [data-version="b"] .ai{display:none!important}
 @media(min-width:761px){
- [data-version="a"] .window-workspace{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr);align-content:stretch}
- [data-version="a"] .window-workspace .style-window{grid-column:1 / span 2}
- [data-version="a"] .window-workspace .ask-window{grid-column:3;grid-row:2}
+ [data-version="a"] .window-workspace{grid-template-rows:minmax(0,1fr) minmax(0,1.15fr) auto;align-content:stretch}
+ [data-version="a"] .window-workspace .ask-window{grid-row:3}
 }
