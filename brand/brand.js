@@ -149,6 +149,7 @@ const products = {
 const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list = arr => `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
 const rows = pairs => `<dl>${pairs.map(([k,v]) => `<div class="row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`;
+window.brandProducts = products;
 const host = document.getElementById('dpp');
 if (!host) return;
 const p = products[host.dataset.id];
