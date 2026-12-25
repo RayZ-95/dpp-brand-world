@@ -17,7 +17,7 @@ const measures=[{id:'bustInput',key:'bust',label:'Bust',min:50,max:160,unit:'cm'
 let raw={};try{raw=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
 const cleanBody=b=>{const out={};for(const m of measures){const n=Number(b&&b[m.key]);out[m.key]=Number.isFinite(n)&&n>=m.min&&n<=m.max?String(Math.round(n*10)/10):'';}return out;};
 let storedPhoto='';try{storedPhoto=localStorage.getItem(photoKey)||'';}catch{}
-const state={avatar:validAvatar(raw.avatar)?raw.avatar:0,look:validLook(raw.look)?raw.look:0,pose:validPose(raw.pose)?raw.pose:0,usePhoto:raw.usePhoto===true&&!!storedPhoto,photo:storedPhoto,query:typeof raw.query==='string'?raw.query.slice(0,80):'',pick:Number.isInteger(raw.pick)?raw.pick:0,name:typeof raw.name==='string'?raw.name.slice(0,24):'',body:cleanBody(raw.body),saved:Array.isArray(raw.saved)?raw.saved.filter(x=>x&&typeof x.title==='string').slice(0,15):[],community:Array.isArray(raw.community)?raw.community.filter(x=>x&&typeof x.note==='string').slice(0,15):[]};
+const state={avatar:validAvatar(raw.avatar)?raw.avatar:0,styleGender:validAvatar(raw.styleGender)?raw.styleGender:(validAvatar(raw.avatar)?raw.avatar:0),look:validLook(raw.look)?raw.look:0,pose:validPose(raw.pose)?raw.pose:0,usePhoto:raw.usePhoto===true&&!!storedPhoto,photo:storedPhoto,query:typeof raw.query==='string'?raw.query.slice(0,80):'',pick:Number.isInteger(raw.pick)?raw.pick:0,name:typeof raw.name==='string'?raw.name.slice(0,24):'',body:cleanBody(raw.body),saved:Array.isArray(raw.saved)?raw.saved.filter(x=>x&&typeof x.title==='string').slice(0,15):[],community:Array.isArray(raw.community)?raw.community.filter(x=>x&&typeof x.note==='string').slice(0,15):[]};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art=(a,l,p)=>`assets/avatar-${a}-${l}-${p}.webp`;
 const ownPhoto=()=>state.usePhoto&&!!state.photo;
@@ -39,8 +39,8 @@ const presetLooks=[
  ]
 ];
 const brandPieces={shirt:['Black Camp-Collar Shirt','$1,150'],bermuda:['Navy Cargo Bermuda','$1,280'],vest:['Charcoal Utility Vest','$1,450'],top:['Ivory Zip Top','$980'],shorts:['Graphite Trail Shorts','$890'],trousers:['Stone Convertible Trousers','$1,650'],'w-bootcut':['Graphite Soft-Bootcut Trousers','$1,250'],'w-leggings':['Espresso 7/8 Leggings','$850'],'w-zipneck':['Ivory Cobalt Zip-Neck','$980'],'w-jacket':['Ivory Lilac Training Jacket','$1,850'],'w-skort':['Ivory Technical Skort','$1,080'],'w-vest':['Oxblood Technical Vest','$1,380']};
-const lookPhoto=l=>`<img class="look-photo" src="assets/looks/${state.avatar===0?'female':'male'}-${l.title.toLowerCase()}.webp" alt="${esc(l.title)} look">`;
-function currentSet(){return {theme:'Same brand',avatar:state.avatar,looks:presetLooks[state.avatar]};}
+const lookPhoto=l=>`<img class="look-photo" src="assets/looks/${state.styleGender===0?'female':'male'}-${l.title.toLowerCase()}.webp" alt="${esc(l.title)} look">`;
+function currentSet(){return {theme:'Same brand',avatar:state.styleGender,looks:presetLooks[state.styleGender]};}
 function currentOutfit(){const set=currentSet();if(!set)return null;return set.looks[validPick(state.pick,set)?state.pick:0];}
 function validPick(n,set){return Number.isInteger(n)&&n>=0&&set&&n<set.looks.length;}
 function persist(){const {photo,...rest}=state;try{localStorage.setItem(key,JSON.stringify(rest));}catch{toast('This browser cannot save. Changes may be lost when you leave.');}}
@@ -65,7 +65,7 @@ function render(){
  const face=ownPhoto()?state.photo:(state.avatar===0?'assets/avatar-face-female.png':'assets/avatar-face-male.png');$('profileFace').src=face;$('profileFace').classList.toggle('own-face',ownPhoto());
  const set=currentSet();const outfit=currentOutfit();
  if($('savedCount'))$('savedCount').textContent=`${state.saved.length} saved`;
- $('styleGender').innerHTML=[['Woman',0],['Man',1]].map(([label,i])=>`<button type="button" data-style-gender="${i}" class="theme-chip ${i===state.avatar?'selected':''}" aria-pressed="${i===state.avatar}">${label}</button>`).join('');
+ $('styleGender').innerHTML=[['Woman',0],['Man',1]].map(([label,i])=>`<button type="button" data-style-gender="${i}" class="theme-chip ${i===state.styleGender?'selected':''}" aria-pressed="${i===state.styleGender}">${label}</button>`).join('');
  const cur=validPick(state.pick,set)?state.pick:0,lk=set.looks[cur];
  const brandRow=(img,name,price,href)=>`<a class="info-row" href="${href}"><img src="${img}" alt=""><span><strong>${name}</strong><small>${price}</small></span><em aria-hidden="true">→</em></a>`;
  $('outfitThumbs').innerHTML=`<button type="button" class="feature-photo" data-pick="${cur}" aria-label="Enlarge the ${esc(lk.title)} look">${lookPhoto(lk)}</button><div class="feature-info"><div class="theme-chips" role="group" aria-label="Choose a look">${set.looks.map((l,i)=>`<button type="button" class="theme-chip ${i===cur?'selected':''}" data-show="${i}" aria-pressed="${i===cur}">${esc(l.title)}</button>`).join('')}</div><p>${esc(lk.summary)}</p>${brandRow('assets/details/front.webp','TECH SHELL JACKET','$2,400','passport/index.html')}${lk.items.map(k=>brandRow(`assets/brand/${k}.png`,brandPieces[k][0],brandPieces[k][1],`brand/${k}.html`)).join('')}</div>`;
@@ -74,7 +74,7 @@ function render(){
  $('avatarChoices').innerHTML=people.map((p,i)=>`<button data-avatar="${i}" class="quick-avatar ${i===state.avatar?'selected':''}" aria-pressed="${i===state.avatar}"><img src="${i===0?'assets/avatar-female.png':'assets/avatar-male.png'}" alt=""><span>${p}</span></button>`).join('');
  syncAvatar();
 }
-function saveLook(title,index){const set=currentSet();const i=validPick(index,set)?index:(validPick(state.pick,set)?state.pick:0);const look=set.looks[i];const text=String(title||look.title).trim().slice(0,36);if(!text){toast('Give this look a name first.');return;}state.saved.unshift({title:text,look:look.title,theme:set.theme,query:set.query||state.query,avatar:people[state.avatar],avatarId:state.avatar,image:'',pieces:look.items.map(k=>brandPieces[k][0]).join(' · ')});state.saved=state.saved.slice(0,15);persist();render();toast(`Saved “${look.title}” to your lookbook`);}
+function saveLook(title,index){const set=currentSet();const i=validPick(index,set)?index:(validPick(state.pick,set)?state.pick:0);const look=set.looks[i];const text=String(title||look.title).trim().slice(0,36);if(!text){toast('Give this look a name first.');return;}state.saved.unshift({title:text,look:look.title,theme:set.theme,query:set.query||state.query,avatar:people[state.styleGender],avatarId:state.styleGender,image:'',pieces:look.items.map(k=>brandPieces[k][0]).join(' · ')});state.saved=state.saved.slice(0,15);persist();render();toast(`Saved “${look.title}” to your lookbook`);}
 const headings={passport:'PRODUCT PASSPORT / 001',style:'SAME-BRAND STYLING',archive:'DESIGN DETAILS',create:'SAME BRAND',future:'NEXT CHAPTER',about:'ABOUT THIS EXPERIENCE'};
 function openFeature(which){
  if(which==='passport'){location.href=window.carryVersion('passport/index.html');return;}
@@ -96,10 +96,10 @@ document.addEventListener('click',e=>{
  const avatar=e.target.closest('[data-avatar]');if(avatar){if(avatar.dataset.avatar==='mine')state.usePhoto=true;else{state.usePhoto=false;state.avatar=Number(avatar.dataset.avatar);}persist();render();}
  const pose=e.target.closest('[data-pose]');if(pose){state.pose=Number(pose.dataset.pose);persist();render();}
  const saveIdx=e.target.closest('[data-save-index]');if(saveIdx)saveLook(undefined,Number(saveIdx.dataset.saveIndex));
- const styleGender=e.target.closest('[data-style-gender]');if(styleGender){state.usePhoto=false;state.avatar=Number(styleGender.dataset.styleGender);state.pick=0;persist();render();if($('featureDialog').open)openFeature('style');}
+ const styleGender=e.target.closest('[data-style-gender]');if(styleGender){state.styleGender=Number(styleGender.dataset.styleGender);state.pick=0;persist();render();if($('featureDialog').open)openFeature('style');}
  const show=e.target.closest('[data-show]');if(show){state.pick=Number(show.dataset.show);persist();render();document.querySelector(`[data-show="${state.pick}"]`).focus();}
  const pick=e.target.closest('[data-pick]');if(pick){const inDialog=!!pick.closest('#featureDialog');state.pick=Number(pick.dataset.pick);persist();render();openFeature('style');const card=$(`lookCard${state.pick}`);if(card&&inDialog)card.scrollIntoView({block:'start'});else $('featureContent').scrollTop=0;}
- const saved=e.target.closest('[data-restore]');if(saved){const entry=state.saved[Number(saved.dataset.restore)];if(entry){state.usePhoto=false;if(validAvatar(entry.avatarId))state.avatar=entry.avatarId;if(typeof entry.query==='string')state.query=entry.query.slice(0,80);state.pick=Math.max(0,currentSet().looks.findIndex(l=>l.title===entry.look));persist();render();$('featureDialog').close();toast('This look is back on');}}
+ const saved=e.target.closest('[data-restore]');if(saved){const entry=state.saved[Number(saved.dataset.restore)];if(entry){if(validAvatar(entry.avatarId))state.styleGender=entry.avatarId;if(typeof entry.query==='string')state.query=entry.query.slice(0,80);state.pick=Math.max(0,currentSet().looks.findIndex(l=>l.title===entry.look));persist();render();$('featureDialog').close();toast('This look is back on');}}
 });
 $('saveLookBtn').onclick=()=>saveLook();
 let pendingPhoto;
