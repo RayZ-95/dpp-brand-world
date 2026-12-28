@@ -111,8 +111,8 @@ function render(){
 function saveLook(title,index){const set=currentSet();if(!set){toast('Generate a look first, then save it.');return;}const i=validPick(index,set)?index:(validPick(state.pick,set)?state.pick:0);const look=set.looks[i];const text=String(title||look.title).trim().slice(0,36);if(!text){toast('Give this look a name first.');return;}state.saved.unshift({title:text,look:look.title,theme:set.theme,query:set.query||state.query,avatar:people[validAvatar(set.avatar)?set.avatar:state.styleGender],avatarId:validAvatar(set.avatar)?set.avatar:state.styleGender,image:look.image||'',pieces:look.pieces.map(p=>p.name).join(' · '),ai:{...set,looks:[look]}});state.saved=state.saved.slice(0,15);persist();render();toast(`Saved “${look.title}” to your lookbook`);}
 const headings={passport:'PRODUCT PASSPORT / 001',style:'STYLING STUDIO',archive:'DESIGN DETAILS',create:'SAME BRAND',future:'NEXT CHAPTER',about:'ABOUT THIS EXPERIENCE'};
 function openFeature(which){
- if(which==='passport'){location.href='passport/index.html';return;}
- if(which==='future'){location.href='resale/index.html';return;}
+ if(which==='passport'){location.href=window.carryVersion('passport/index.html');return;}
+ if(which==='future'){location.href=window.carryVersion('resale/index.html');return;}
  let html='';$('featureDialog').classList.remove('style-view');
  if(which==='archive')html=`<h2>Design details.</h2><p class="muted">Four views of this TECH SHELL JACKET.</p><div class="gallery detail-gallery">${[['front.webp','Front'],['side-left.webp','Left'],['side-right.webp','Right'],['back.webp','Back']].map(([file,label])=>`<figure><img src="assets/details/${file}" alt="Jacket ${label}"><figcaption>${label}</figcaption></figure>`).join('')}</div>`;
  if(which==='style'){
