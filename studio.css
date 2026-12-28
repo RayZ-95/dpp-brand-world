@@ -560,9 +560,8 @@
  .scene-footnote{bottom:8px}
 }
 
-/* ---- version dpp: MY ITEM and DESIGN DETAILS only ---- */
+/* ---- version dpp: MY ITEM only ---- */
 @media(min-width:761px){
- [data-version="dpp"] .window-workspace{grid-template-columns:1fr 1fr;grid-template-rows:auto;align-content:center;align-items:stretch}
+ [data-version="dpp"] .window-workspace{grid-template-columns:minmax(280px,420px);grid-template-rows:auto;justify-content:center;align-content:center;align-items:stretch}
  [data-version="dpp"] .window-workspace .passport-window{grid-column:1;grid-row:1}
- [data-version="dpp"] .window-workspace .archive-window{grid-column:2;grid-row:1}
 }
