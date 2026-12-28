@@ -4,7 +4,7 @@
  const ok=x=>x==='a'||x==='b'||x==='dpp'?x:'';
  let kept='';try{kept=sessionStorage.getItem('dpp-version')||'';}catch{}
  const read=()=>ok(new URLSearchParams(location.search).get('v'))||ok(location.hash.slice(1));
- let v=read()||(/\/passport(\/|$)/.test(location.pathname)?'dpp':(ok(kept)||'b'));
+ let v=read()||ok(kept)||(/\/passport(\/|$)/.test(location.pathname)?'dpp':'b');
  const apply=()=>{try{sessionStorage.setItem('dpp-version',v);}catch{}document.documentElement.dataset.version=v;};
  apply();
  addEventListener('hashchange',()=>{const n=ok(location.hash.slice(1));if(n){v=n;apply();}});
