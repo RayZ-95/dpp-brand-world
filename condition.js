@@ -1,10 +1,10 @@
-/* Version switch. a = informational DPP, b = service-enabled DPP (default).
+/* Version switch. a = informational DPP, b = service-enabled DPP (default), dpp = passport-only.
    Open index.html?v=a or index.html#a. The choice is carried to every page and back. */
 (() => {
- const ok=x=>x==='a'||x==='b'?x:'';
+ const ok=x=>x==='a'||x==='b'||x==='dpp'?x:'';
  let kept='';try{kept=sessionStorage.getItem('dpp-version')||'';}catch{}
  const read=()=>ok(new URLSearchParams(location.search).get('v'))||ok(location.hash.slice(1));
- let v=read()||ok(kept)||'b';
+ let v=read()||(/\/passport(\/|$)/.test(location.pathname)?'dpp':(ok(kept)||'b'));
  const apply=()=>{try{sessionStorage.setItem('dpp-version',v);}catch{}document.documentElement.dataset.version=v;};
  apply();
  addEventListener('hashchange',()=>{const n=ok(location.hash.slice(1));if(n){v=n;apply();}});

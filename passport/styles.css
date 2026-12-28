@@ -813,6 +813,10 @@ model-viewer {
     background: #45a049;
 }
 
+[data-version="dpp"] .transfer-btn {
+    display: none;
+}
+
 .detail-item {
     margin: 20px 0;
     padding: 15px;

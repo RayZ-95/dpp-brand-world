@@ -559,3 +559,10 @@
  .avatar-dock{bottom:42px}
  .scene-footnote{bottom:8px}
 }
+
+/* ---- version dpp: MY ITEM and DESIGN DETAILS only ---- */
+@media(min-width:761px){
+ [data-version="dpp"] .window-workspace{grid-template-columns:1fr 1fr;grid-template-rows:auto;align-content:center;align-items:stretch}
+ [data-version="dpp"] .window-workspace .passport-window{grid-column:1;grid-row:1}
+ [data-version="dpp"] .window-workspace .archive-window{grid-column:2;grid-row:1}
+}
