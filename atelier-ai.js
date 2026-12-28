@@ -31,7 +31,7 @@ const resaleRefs=[
 ];
 let aiBusy=false;
 function pieceVisual(item){return item.image?`<img src="${item.image}" alt="">`:`<span class="swatch">${esc(item.name)}</span>`;}
-const themes=['City','Date','Trail','Casual'];
+const themes=['City','Trail','Casual'];
 const validTheme=n=>Number.isInteger(n)&&n>=0&&n<themes.length;
 state.theme=validTheme(raw.theme)?raw.theme:0;
 const themeAlias={'城市生活':'City','约会休闲':'Date','户外越野':'Trail','城市休闲':'Casual'};
@@ -64,9 +64,15 @@ async function generateOutfit(){
 function currentSet(){return state.ai&&Array.isArray(state.ai.looks)&&state.ai.looks.length?state.ai:null;}
 function currentOutfit(){const set=currentSet();if(!set)return null;return set.looks[validPick(state.pick,set)?state.pick:0];}
 function validPick(n,set){return Number.isInteger(n)&&n>=0&&set&&n<set.looks.length;}
+function priceOf(name){
+ const n=name.toLowerCase();
+ const rules=[[/sock/,'$180'],[/sunglasses/,'$520'],[/belt bag|bag|tote|backpack/,'$1,650'],[/\b(belt|tie|cap|beanie|ring|chain|pin)\b/,'$450'],[/sneaker|loafer|mary jane|runner|boot|shoe/,'$1,150'],[/dress/,'$1,850'],[/trouser|cargo|jogger|short|skirt|skort|midi|mini|jeans|legging/,'$1,250']];
+ for(const [re,price] of rules)if(re.test(n)&&!/shirt|tee|top/.test(n))return price;
+ return '$980';
+}
 function pieceRow(p){
  const ref=p.refId?resaleRefs.find(r=>r.id===p.refId):null;
- return `<li class="piece-row">${ref?`<img src="${esc(ref.image)}" alt="">`:''}<div><strong>${esc(p.name)}</strong>${p.detail?` <span class="detail">${esc(p.detail)}</span>`:''}${ref?`<span class="kind resale">DPP-verified resale</span><a href="${esc(ref.href)}">${esc(ref.buy)} · View listing ↗</a>`:'<span class="kind new">Styling suggestion</span>'}</div></li>`;
+ return `<li class="piece-row">${ref?`<img src="${esc(ref.image)}" alt="">`:''}<div><strong>${esc(p.name)}</strong>${p.detail?` <span class="detail">${esc(p.detail)}</span>`:''}${ref?`<span class="kind resale">DPP-verified resale</span><a href="${esc(ref.href)}">${esc(ref.buy)} · View listing ↗</a>`:`<span class="kind new">Maison Avelune · ${priceOf(p.name)}</span>`}</div></li>`;
 }
 function lookCard(look,i){
  return `<section class="look-card" id="lookCard${i}"><header><span class="look-num">${i+1}</span><h3>${esc(look.title)}</h3></header><p class="muted">${esc(look.summary)}</p><ul class="piece-list">${look.pieces.map(pieceRow).join('')}</ul><div class="ai-actions"><button type="button" class="solid-button" data-save-index="${i}">Save look ${i+1}</button></div></section>`;
