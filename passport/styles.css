@@ -817,6 +817,10 @@ model-viewer {
     display: none;
 }
 
+[data-version="dpp"] .atelier-return {
+    display: none;
+}
+
 .detail-item {
     margin: 20px 0;
     padding: 15px;

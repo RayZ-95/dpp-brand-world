@@ -8,6 +8,12 @@
  let v=read()||fromRef()||ok(kept)||(/\/passport(\/|$)/.test(location.pathname)?'dpp':'b');
  const apply=()=>{try{sessionStorage.setItem('dpp-version',v);}catch{}document.documentElement.dataset.version=v;};
  apply();
+ if(v==='dpp'){
+  const path=location.pathname;
+  const nested=/\/(?:passport|brand|resale|styling)(?:\/|$)/.test(path);
+  const home=/(?:^|\/)index\.html$/.test(path)||/\/$/.test(path);
+  if(home&&!nested){location.replace(path.replace(/index\.html$/,'')+'passport/index.html?v=dpp');return;}
+ }
  addEventListener('hashchange',()=>{const n=ok(location.hash.slice(1));if(n){v=n;apply();stamp();}});
  const carry=href=>{if(!href||/^(#|[a-z]+:|\/\/)/i.test(href))return href;const [path,hash]=href.split('#');return path.split('?')[0]+'?v='+v+(hash?'#'+hash:'');};
  const stamp=()=>document.querySelectorAll('a[href]').forEach(a=>a.setAttribute('href',carry(a.getAttribute('href'))));

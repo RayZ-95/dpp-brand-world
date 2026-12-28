@@ -20,7 +20,8 @@ let storedPhoto='';try{storedPhoto=localStorage.getItem(photoKey)||'';}catch{}
 const state={avatar:validAvatar(raw.avatar)?raw.avatar:0,styleGender:validAvatar(raw.styleGender)?raw.styleGender:(validAvatar(raw.avatar)?raw.avatar:0),look:validLook(raw.look)?raw.look:0,pose:validPose(raw.pose)?raw.pose:0,usePhoto:raw.usePhoto===true&&!!storedPhoto,photo:storedPhoto,query:typeof raw.query==='string'?raw.query.slice(0,80):'',pick:Number.isInteger(raw.pick)?raw.pick:0,name:typeof raw.name==='string'?raw.name.slice(0,24):'',body:cleanBody(raw.body),saved:Array.isArray(raw.saved)?raw.saved.filter(x=>x&&typeof x.title==='string').slice(0,15):[],community:Array.isArray(raw.community)?raw.community.filter(x=>x&&typeof x.note==='string').slice(0,15):[]};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const art=(a,l,p)=>`assets/avatar-${a}-${l}-${p}.webp`;
-const ownPhoto=()=>state.usePhoto&&!!state.photo;
+const infoOnly=document.documentElement.dataset.version==='dpp';
+const ownPhoto=()=>!infoOnly&&state.usePhoto&&!!state.photo;
 const piecesOf=i=>Array.isArray(looks[i].pieces)?looks[i].pieces[state.avatar]:looks[i].pieces;
 const ownedJacket={name:'TECH SHELL JACKET',kind:'own',kindLabel:'Owned',image:'assets/details/front.webp',buy:'Owned · Sage Green · retail $2,400',href:'passport/index.html',hrefLabel:'Open digital passport'};
 function pieceVisual(item){return item.image?`<img src="${item.image}" alt="">`:`<span class="swatch">${esc(item.name)}</span>`;}
@@ -52,14 +53,14 @@ function syncAvatar(){
  const own=ownPhoto();
  const femalePoses=['assets/avatar-female.png','assets/avatar-female-side.png','assets/avatar-female-back.png'];
  const malePoses=['assets/avatar-male.png','assets/avatar-male-side.png','assets/avatar-male-back.png'];
- const src=own?state.photo:(state.avatar===0?femalePoses[state.pose]:malePoses[state.pose]);
+ const src=infoOnly?femalePoses[0]:(own?state.photo:(state.avatar===0?femalePoses[state.pose]:malePoses[state.pose]));
  img.style.transform='';
  if(img.getAttribute('src')!==src)img.src=src;
- img.alt=own?'Uploaded photo':`${state.avatar===0?'Woman':'Man'} avatar, ${poses[state.pose].toLowerCase()}, wearing the TECH SHELL JACKET`;
+ img.alt=own?'Uploaded photo':`${infoOnly||state.avatar===0?'Woman':'Man'} avatar, ${infoOnly?'front':poses[state.pose].toLowerCase()}, wearing the TECH SHELL JACKET`;
  $('poseChoices').hidden=own;$('poseDivider').hidden=own;
  document.querySelectorAll('[data-pose]').forEach(btn=>{const on=Number(btn.dataset.pose)===state.pose;btn.classList.toggle('selected',on);btn.setAttribute('aria-pressed',String(on));});
  document.querySelectorAll('[data-look]').forEach(btn=>{const on=Number(btn.dataset.look)===state.look;btn.classList.toggle('selected',on);btn.setAttribute('aria-pressed',String(on));const thumb=btn.querySelector('img');const s=art(state.avatar,Number(btn.dataset.look),0);if(thumb&&thumb.getAttribute('src')!==s)thumb.src=s;});
- const line=measureLine();const chip=$('measureChip');chip.hidden=!line;chip.textContent=line;
+ const line=infoOnly?'':measureLine();const chip=$('measureChip');chip.hidden=!line;chip.textContent=line;
 }
 function render(){
  const face=ownPhoto()?state.photo:(state.avatar===0?'assets/avatar-face-female.png':'assets/avatar-face-male.png');$('profileFace').src=face;$('profileFace').classList.toggle('own-face',ownPhoto());
@@ -93,8 +94,8 @@ function openFeature(which){
 document.addEventListener('click',e=>{
  const open=e.target.closest('[data-open]');if(open)openFeature(open.dataset.open);
  const choice=e.target.closest('[data-look]');if(choice){state.look=Number(choice.dataset.look);$('styleFeedback').textContent='';persist();render();}
- const avatar=e.target.closest('[data-avatar]');if(avatar){if(avatar.dataset.avatar==='mine')state.usePhoto=true;else{state.usePhoto=false;state.avatar=Number(avatar.dataset.avatar);}persist();render();}
- const pose=e.target.closest('[data-pose]');if(pose){state.pose=Number(pose.dataset.pose);persist();render();}
+ const avatar=e.target.closest('[data-avatar]');if(avatar&&!infoOnly){if(avatar.dataset.avatar==='mine')state.usePhoto=true;else{state.usePhoto=false;state.avatar=Number(avatar.dataset.avatar);}persist();render();}
+ const pose=e.target.closest('[data-pose]');if(pose&&!infoOnly){state.pose=Number(pose.dataset.pose);persist();render();}
  const saveIdx=e.target.closest('[data-save-index]');if(saveIdx)saveLook(undefined,Number(saveIdx.dataset.saveIndex));
  const styleGender=e.target.closest('[data-style-gender]');if(styleGender){state.styleGender=Number(styleGender.dataset.styleGender);state.pick=0;persist();render();if($('featureDialog').open)openFeature('style');}
  const show=e.target.closest('[data-show]');if(show){state.pick=Number(show.dataset.show);persist();render();document.querySelector(`[data-show="${state.pick}"]`).focus();}
@@ -106,7 +107,7 @@ let pendingPhoto;
 function showPreview(src){const preview=$('photoPreview');preview.hidden=!src;preview.src=src||'';$('clearPhoto').hidden=!src;}
 function editAvatar(){pendingPhoto=undefined;for(const m of measures)$(m.id).value=state.body[m.key]||'';showPreview(state.photo);$('avatarDialog').showModal();}
 function readPhoto(file){return new Promise((resolve,reject)=>{const img=new Image();const url=URL.createObjectURL(file);img.onload=()=>{const max=900;const scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);resolve(canvas.toDataURL('image/jpeg',0.82));};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('read'));};img.src=url;});}
-$('profileBtn').onclick=editAvatar;$('editAvatarBtn').onclick=editAvatar;
+if(!infoOnly){$('profileBtn').onclick=editAvatar;$('editAvatarBtn').onclick=editAvatar;}
 $('photoInput').addEventListener('change',async()=>{const file=$('photoInput').files&&$('photoInput').files[0];$('photoInput').value='';if(!file)return;if(!/^image\/(jpeg|png|webp|gif)$/.test(file.type)){toast('Please upload a JPG, PNG, WEBP, or GIF.');return;}if(file.size>12*1024*1024){toast('Please keep the image under 12 MB.');return;}try{pendingPhoto=await readPhoto(file);showPreview(pendingPhoto);}catch{toast('This image could not be read.');}});
 $('clearPhoto').onclick=()=>{pendingPhoto=null;showPreview('');};
 $('confirmAvatar').onclick=()=>{const body={};for(const m of measures){const text=$(m.id).value.trim();if(!text){body[m.key]='';continue;}const n=Number(text);if(!Number.isFinite(n)||n<m.min||n>m.max){toast(`${m.label} should be ${m.min}–${m.max} ${m.unit}.`);$(m.id).focus();return;}body[m.key]=String(Math.round(n*10)/10);}if(pendingPhoto===null){if(!savePhoto(''))return;state.photo='';state.usePhoto=false;}else if(typeof pendingPhoto==='string'){if(!savePhoto(pendingPhoto))return;state.photo=pendingPhoto;state.usePhoto=true;}state.body=body;pendingPhoto=undefined;persist();render();$('avatarDialog').close();toast('Avatar saved');};
