@@ -14,36 +14,20 @@ const money=n=>'$'+Number(n).toLocaleString('en-US');
 
 function listView(){
  document.title='Verified resale';
- $('view').innerHTML=`<p class="kicker">DIRECT RESALE</p><h1>The next chapter</h1><p class="lead">A piece appears here only when both are true: the digital passport has verified it as authentic, and the current owner agrees to resell. Open one to see its passport and owner, then write them directly — no third-party platform.</p><div class="grid">${listings.map(item=>`<button class="piece" data-id="${item.id}"><img src="${item.image}" alt="${esc(item.name)}"><div><strong>${esc(item.name)}</strong><span>${esc(item.id)} · ${esc(item.color)}</span><span>Owner asking ${money(item.ask)}</span><em class="badge">Verified · open to resale</em></div></button>`).join('')}</div>`;
+ $('view').innerHTML=`<p class="kicker">MAISON AVELUNE</p><h1>Resale</h1><p class="lead">Every piece here has a verified digital passport. Select one to review its record and resale options.</p><div class="grid">${listings.map(item=>`<button class="piece" data-id="${item.id}"><img src="${item.image}" alt="${esc(item.name)}"><div><strong>${esc(item.name)}</strong><span>${esc(item.id)} · ${esc(item.color)}</span><span>${item.mine?'Your jacket · suggested':'Owner asking'} ${money(item.ask)}</span><em class="badge">Verified</em></div></button>`).join('')}</div>`;
 }
 
 function detailView(item){
  document.title=`${item.id} · Verified resale`;
- const contact=item.mine
-  ?`<p>This is a piece you agreed to resell. Other buyers can write you here.</p>`
-  :`<form id="contactForm"><label for="note">Message for ${esc(item.owner)}</label><textarea id="note" maxlength="240" required placeholder="I would like to take over this verified piece."></textarea><button class="submit" type="submit">Contact the owner</button></form><p id="sent" class="sent" hidden></p>`;
+ const contact=item.mine?`<h3>Your resale options</h3><ul class="options"><li>Resell directly to another buyer, with the verified passport attached</li><li>Set your own asking price (suggested ${money(item.ask)})</li><li>Pass the passport and ownership record on to the new owner</li></ul><p>Nothing is listed or sold from this page.</p>`:'';
  const passport=item.passport?`<a class="passport-link" href="${item.passport}">Open the full digital passport</a>`:'';
- $('view').innerHTML=`<p class="kicker">ITEM PASSPORT</p><div class="detail"><figure><img src="${item.image}" alt="${esc(item.name)}"></figure><div><p class="verified"><i>✓</i>Verified authentic</p><h2>${esc(item.name)}</h2><p>${esc(item.line)}</p><p class="ask"><small>Owner asking</small>${money(item.ask)}</p><dl><div class="row"><dt>Item ID</dt><dd>${esc(item.id)}</dd></div><div class="row"><dt>Colour</dt><dd>${esc(item.color)}</dd></div><div class="row"><dt>Retail</dt><dd>${esc(item.retail)}</dd></div><div class="row"><dt>Weight</dt><dd>${esc(item.weight)}</dd></div><div class="row"><dt>Origin</dt><dd>${esc(item.origin)}</dd></div><div class="row"><dt>Material</dt><dd>${esc(item.material)}</dd></div><div class="row"><dt>Status</dt><dd>Verified · owner open to resale</dd></div></dl><section class="owner"><h3>Owner</h3><dl><div class="row"><dt>Current owner</dt><dd>${esc(item.owner)}</dd></div><div class="row"><dt>Location</dt><dd>${esc(item.place)}</dd></div><div class="row"><dt>Acquired</dt><dd>${esc(item.since)}</dd></div><div class="row"><dt>Transfers</dt><dd>${item.transfers}</dd></div></dl>${contact}</section>${passport}</div></div>`;
- const form=$('contactForm');
- if(!form)return;
- form.onsubmit=e=>{
-  e.preventDefault();
-  const note=$('note').value.trim();
-  if(!note)return;
-  const key='resale-direct-notes';
-  let notes=[];
-  try{notes=JSON.parse(localStorage.getItem(key)||'[]')||[];}catch{}
-  notes.unshift({id:item.id,owner:item.owner,note});
-  try{localStorage.setItem(key,JSON.stringify(notes.slice(0,20)));}catch{}
-  $('sent').hidden=false;
-  $('sent').textContent=`Sent directly to ${item.owner}. This note reaches only the owner of this piece, with no third-party platform. In the demo it stays in this browser.`;
-  form.reset();
- };
+ $('view').innerHTML=`<p class="kicker">ITEM PASSPORT</p><div class="detail"><figure><img src="${item.image}" alt="${esc(item.name)}"></figure><div><p class="verified"><i>✓</i>Verified authentic</p><h2>${esc(item.name)}</h2><p>${esc(item.line)}</p><p class="ask"><small>${item.mine?'Suggested resale price':'Owner asking'}</small>${money(item.ask)}</p><dl><div class="row"><dt>Item ID</dt><dd>${esc(item.id)}</dd></div><div class="row"><dt>Colour</dt><dd>${esc(item.color)}</dd></div><div class="row"><dt>Retail</dt><dd>${esc(item.retail)}</dd></div><div class="row"><dt>Weight</dt><dd>${esc(item.weight)}</dd></div><div class="row"><dt>Origin</dt><dd>${esc(item.origin)}</dd></div><div class="row"><dt>Material</dt><dd>${esc(item.material)}</dd></div><div class="row"><dt>Status</dt><dd>Verified</dd></div></dl><section class="owner"><h3>Owner</h3><dl><div class="row"><dt>Current owner</dt><dd>${esc(item.owner)}</dd></div><div class="row"><dt>Location</dt><dd>${esc(item.place)}</dd></div><div class="row"><dt>Acquired</dt><dd>${esc(item.since)}</dd></div><div class="row"><dt>Transfers</dt><dd>${item.transfers}</dd></div></dl>${contact}</section>${passport}</div></div>`;
+ if(window.studyLog)window.studyLog(item.mine?'RESALE_VIEW':'RESALE_OTHER_VIEW',{item:item.id,visible:'.detail'});
 }
 
 function render(){
  const id=(location.hash||'').replace(/^#/,'');
- if(id==='all'){history.replaceState(null,'','index.html');}
+ if(id==='all'){history.replaceState(null,'','index.html'+location.search);}
  const item=byId(id==='all'?'':id);
  if(item)detailView(item);else listView();
 }

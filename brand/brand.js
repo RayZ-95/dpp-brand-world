@@ -155,7 +155,7 @@ if (!host) return;
 const p = products[host.dataset.id];
 if (!p) return;
 host.innerHTML = `
- <div class="dpp-head"><span class="kicker">DIGITAL PRODUCT PASSPORT · display only</span><p class="dpp-id">${esc(p.id)} · ${esc(p.line)}</p></div>
+ <div class="dpp-head"><span class="kicker">DIGITAL PRODUCT PASSPORT</span><p class="dpp-id">${esc(p.id)} · ${esc(p.line)}</p></div>
  <div class="dpp-tabs" aria-hidden="true"><span>Digital Twin</span><span>Authentication</span><span>Product Info</span><span>Supply Chain</span><span>Sustainability</span><span>Care Guide</span></div>
  <div class="dpp-grid">
   <section class="dpp-card"><h3>Authentication</h3><p class="verified"><i>✓</i>${esc(p.auth.status)}</p>${rows([['Product ID',p.id],['Made in',p.origin.made],['Current Owner',p.auth.owner],['Listed',p.auth.since],['Transfer Count',p.auth.transfers]])}</section>
@@ -163,6 +163,5 @@ host.innerHTML = `
   <section class="dpp-card"><h3>Supply Chain</h3><h4>Fabric Composition</h4>${list(p.materials)}<h4>Origin</h4>${rows([['Fabric Origin',p.origin.fabric],['Dyeing',p.origin.dye],['Assembly',p.origin.made]])}</section>
   <section class="dpp-card"><h3>Sustainability</h3>${rows([['Recycled Materials',p.sustain.recycled],['Carbon Footprint',p.sustain.carbon],['Water Footprint',p.sustain.water],['Certification',p.sustain.cert],['Energy',p.sustain.energy]])}</section>
   <section class="dpp-card"><h3>Care Guide</h3>${list(p.care)}</section>
- </div>
- <p class="fine">Prototype sample data. This page is display-only; the sections do not open further pages.</p>`;
+ </div>`;
 })();

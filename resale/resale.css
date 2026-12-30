@@ -42,3 +42,5 @@ textarea{width:100%;min-height:96px;border:1px solid #ccd9ce;border-radius:12px;
  .detail img{height:300px}
 }
 @media(max-width:520px){.grid{grid-template-columns:1fr}}
+.options{margin:0 0 10px;padding-left:18px;line-height:1.65}
+.owner h3:not(:first-child){margin-top:16px}

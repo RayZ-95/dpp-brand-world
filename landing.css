@@ -1,0 +1,23 @@
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC",sans-serif;color:#253134;background:#dce2e1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 51% 43%,#f0f1ee 0%,#dce3e1 44%,#c2cece 100%) fixed}
+h1,h2,p{margin:0}img{display:block;max-width:100%}
+.masthead{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 36px;background:#edf1ef80;border-bottom:1px solid #fff9}
+.brand{display:flex;gap:11px;align-items:center;font-size:1.03rem;font-weight:650;letter-spacing:-.035em}
+.brand-mark{background:#b65745;color:#fff;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-family:Georgia,serif;font-size:1.8rem;font-weight:400}
+.crumb{font-size:.9rem;color:#54645f}
+.landing{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);gap:40px;align-items:center;max-width:1080px;margin:0 auto;padding:32px 36px 48px}
+.welcome{display:grid;justify-items:center;text-align:center;gap:8px}
+.welcome h1{font-size:clamp(1.6rem,2.6vw,2.3rem);font-weight:450;letter-spacing:-.04em}
+.welcome p{color:#54645f}
+.model{height:min(66vh,620px);object-fit:contain;margin-top:12px;filter:drop-shadow(0 22px 15px #293d3223)}
+.card{background:#f9faf7d9;border:1px solid #ffffffb8;border-radius:19px;padding:18px 20px 22px;box-shadow:0 14px 40px #263c3b1b}
+.film{position:relative;height:230px;background:#343636;border-radius:12px;overflow:hidden}
+.film video{width:100%;height:100%;object-fit:contain}
+.film button{position:absolute;right:8px;bottom:8px;width:32px;height:32px;border:0;border-radius:50%;color:#fff;background:#00000059;cursor:pointer}
+.card h2{font-size:1.15rem;margin-top:16px;letter-spacing:-.02em}
+.card p{line-height:1.55;font-size:.94rem;margin-top:10px}.card .colour{margin-top:2px;color:#54645f;font-size:.88rem}
+.open{display:block;margin-top:18px;padding:14px 18px;border-radius:999px;background:#2b3a33;color:#fff;text-align:center;text-decoration:none;font-weight:650}
+.open:hover{background:#1d2924}
+a:focus-visible,button:focus-visible{outline:3px solid #b95b43;outline-offset:3px}
+@media(max-width:860px){.landing{grid-template-columns:1fr;padding:22px 16px 90px;gap:22px}.model{height:300px}.masthead{padding:0 16px}}
