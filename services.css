@@ -8,8 +8,6 @@ button{font:inherit;color:inherit}
 .look{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
 .look h2{font-size:1.35rem;margin:0 0 6px}.look p{line-height:1.6;margin:0 0 14px}
 .photo{width:100%;height:520px;object-fit:contain;background:#dbe2df;border-radius:14px}
-.board{height:520px;background:#dbe2df;border-radius:14px;padding:16px;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:1fr 1fr;gap:10px}
-.board img{width:100%;height:100%;min-height:0;object-fit:contain}.board img:first-child{grid-row:1/3}
 .rowlink{display:grid;grid-template-columns:60px 1fr auto;gap:14px;align-items:center;background:#fff;border-radius:14px;padding:8px 16px 8px 8px;margin-bottom:8px;text-decoration:none;color:#253134}.rowlink:hover{background:#eef3f0}
 .rowlink img{width:60px;height:60px;object-fit:contain}.rowlink strong,.rowlink small{display:block}.rowlink small{color:#54645f;font-size:.88rem}
 .wait{display:flex;align-items:center;gap:12px;margin-top:20px}.spin{width:22px;height:22px;border:3px solid #b9c7c0;border-top-color:#2b3a33;border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
@@ -17,4 +15,5 @@ button{font:inherit;color:inherit}
 .qs button{text-align:left;background:#fff;border:1px solid #d3ddd8;border-radius:14px;padding:13px 15px;cursor:pointer;line-height:1.4}.qs button:hover{border-color:#2b3a33}.qs button[disabled]{color:#6f7f78;cursor:default}
 .answer{margin-top:18px;background:#fff;border-radius:14px;padding:16px 18px}.answer .q{color:#54645f;margin:0 0 6px}.answer .a{white-space:pre-line;line-height:1.65;margin:0;min-height:1.6em}.answer a{display:inline-block;margin-top:10px;margin-right:14px}
 a:focus-visible,button:focus-visible{outline:3px solid #b95b43;outline-offset:3px}
-@media(max-width:760px){.look{grid-template-columns:1fr}.photo,.board{height:400px}}
+@media(max-width:760px){.look{grid-template-columns:1fr}.photo{height:400px}}
+.thumbs{display:flex;gap:10px;margin-top:20px}.thumb{border:2px solid transparent;border-radius:12px;background:#fff;padding:4px 4px 6px;cursor:pointer;font-size:.85rem}.thumb[aria-pressed=true]{border-color:#2b3a33}.thumb img{width:84px;height:200px;object-fit:cover;object-position:top;border-radius:8px}.thumb span{display:block;margin-top:5px}

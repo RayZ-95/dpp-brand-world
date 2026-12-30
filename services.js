@@ -1,6 +1,7 @@
 /* Same-Brand Styling (SERVICE and AI), AI Styling Studio and Ask AI (AI only).
    One product list is used everywhere. The AI outputs are prepared in advance: looks are selected
-   from a fixed set built from the same 12 products, and answers come from the jacket's passport. */
+   from a fixed set built from the same 12 products, in combinations that Same-Brand Styling does not show,
+   and answers come from the jacket's passport. */
 (() => {
 'use strict';
 const view=document.getElementById('view'),v=window.STUDY.v,fail=window.STUDY.fail;
@@ -24,7 +25,7 @@ const AI_LOOKS=[{
  Trail:[{code:'A-W-TRAIL-1',items:['w-zipneck','w-leggings'],text:'The brushed zip-neck keeps you warm under the shell, and the espresso leggings move easily on a trail.'},{code:'A-W-TRAIL-2',items:['w-jacket','w-leggings'],text:'The slim training jacket fits neatly under the shell, and the espresso leggings hold their shape on a climb.'}],
  Weekend:[{code:'A-W-WEEKEND-1',items:['w-zipneck','w-skort'],text:'The cobalt on the zip-neck matches the zip pull on the skort, which makes an easy look for a day out.'},{code:'A-W-WEEKEND-2',items:['w-vest','w-skort'],text:'The oxblood vest stands out against the ivory skort, and the jacket brings the two together.'}]
 },{
- City:[{code:'A-M-CITY-1',items:['top','trousers'],text:'The ivory zip top brightens the sage green, and the stone trousers keep the look clean for the city.'},{code:'A-M-CITY-2',items:['vest','trousers'],text:'The charcoal vest adds a layer under the open jacket, and the stone trousers lighten the look.'}],
+ City:[{code:'A-M-CITY-1',items:['top','trousers'],text:'The ivory zip top brightens the sage green, and the stone trousers keep the look clean for the city.'},{code:'A-M-CITY-2',items:['vest','trousers'],text:'The charcoal vest adds a layer under the jacket, and the stone trousers lighten the look.'}],
  Trail:[{code:'A-M-TRAIL-1',items:['vest','shorts'],text:'The windproof vest adds warmth without sleeves, and the light trail shorts keep the legs free.'},{code:'A-M-TRAIL-2',items:['top','bermuda'],text:'The quick-drying zip top stays light under the shell, and the cargo bermudas carry what you need.'}],
  Weekend:[{code:'A-M-WEEKEND-1',items:['shirt','bermuda'],text:'The black camp-collar shirt keeps things relaxed, and the navy bermudas echo the pockets of the jacket.'},{code:'A-M-WEEKEND-2',items:['shirt','shorts'],text:'The black shirt and graphite shorts make a simple dark base, so the sage green stands out.'}]
 }];
@@ -62,37 +63,40 @@ function styling(){
 
 /* ---------- AI Styling Studio ---------- */
 function studio(){
- let who=-1,occ=-1,busy=false,n={},current='';
+ let who=-1,occ=-1,busy=false,current='',set=null,pick=0;
  view.innerHTML='<p class="kicker">MAISON AVELUNE</p><h1>AI Styling Studio</h1><p>Select your styling preferences, choose Generate and review your look.</p><div class="panel"><div id="ctl"></div><button type="button" class="go" id="gen">Generate</button><p class="err" id="need" role="alert"></p><div id="out" aria-live="polite"></div></div>';
  const ctl=document.getElementById('ctl'),out=document.getElementById('out'),gen=document.getElementById('gen'),need=document.getElementById('need');
  const draw=()=>{ctl.innerHTML=chips('Styling for',PEOPLE,who)+chips('Occasion',OCCASIONS,occ);};
  ctl.onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;if(b.dataset.who)who=+b.dataset.who;else occ=+b.dataset.occ;need.textContent='';const key=b.dataset.who?`[data-who="${who}"]`:`[data-occ="${occ}"]`;draw();ctl.querySelector(key).focus();
-  if(out.innerHTML){out.innerHTML='<p class="hint">Your options changed. Choose Generate to see a new look.</p>';gen.textContent='Generate';}};
+  if(set){set=null;out.innerHTML='<p class="hint">Your options changed. Choose Generate to see new looks.</p>';gen.textContent='Generate';}};
+ const photo=l=>`assets/looks/ai-${l.code.slice(2).toLowerCase()}.webp`;
+ const paint=()=>{
+  const l=set[pick],names=l.items.map(k=>PIECES[k][0]).join(' and ');
+  out.innerHTML=`<div class="thumbs" role="group" aria-label="Your looks">${set.map((x,i)=>`<button type="button" class="thumb" data-look="${i}" aria-pressed="${i===pick}"><img src="${photo(x)}" alt=""><span>Look ${i+1}</span></button>`).join('')}</div><div class="look"><img class="photo" src="${photo(l)}" alt="Model wearing look ${pick+1}: ${esc(names)} with the TECH SHELL JACKET"><div><h2>${OCCASIONS[occ]} · Look ${pick+1}</h2><p>${esc(l.text)}</p>${rows(l.items)}</div></div>`;
+ };
+ out.onclick=async e=>{const b=e.target.closest('[data-look]');if(!b||busy||!set)return;pick=+b.dataset.look;paint();out.querySelector(`[data-look="${pick}"]`).focus();log('AI_LOOK_VIEW',{item:set[pick].code});};
  async function run(){
   if(busy)return;
   if(who<0||occ<0){need.textContent='Please choose who the look is for and an occasion.';return;}
-  const req=current=uid(),key=who+OCCASIONS[occ],set=AI_LOOKS[who][OCCASIONS[occ]],look=set[(n[key]||0)%set.length],t=Date.now();
-  busy=true;gen.disabled=true;gen.textContent='Generating…';
-  out.innerHTML='<div class="wait"><span class="spin" aria-hidden="true"></span><span>Generating your look…</span></div>';
-  log('AI_STYLE_CLICK',{item:look.code,req});
+  const req=current=uid(),next=AI_LOOKS[who][OCCASIONS[occ]],t=Date.now();
+  busy=true;set=null;gen.disabled=true;gen.textContent='Generating…';
+  out.innerHTML='<div class="wait"><span class="spin" aria-hidden="true"></span><span>Generating your looks…</span></div>';
+  log('AI_STYLE_CLICK',{item:next[0].code,req});
   try{
    await wait(1600);
    if(fail==='style'&&!studio.failed){studio.failed=true;throw new Error('test failure');}
    if(req!==current)return;
-   const box=document.createElement('div');
-   box.className='look';
-   box.innerHTML=`<div class="board" role="img" aria-label="Outfit: ${esc(look.items.map(k=>PIECES[k][0]).join(' and '))} with the TECH SHELL JACKET"><img src="assets/details/front.webp" alt="">${look.items.map(k=>`<img src="assets/brand/${k}.png" alt="">`).join('')}</div><div><h2>${OCCASIONS[occ]} · Your look</h2><p>${esc(look.text)}</p>${rows(look.items)}</div>`;
-   out.innerHTML='';out.appendChild(box);
-   await loaded(box);
+   set=next;pick=0;paint();
+   await loaded(out);
    window.studyWait&&window.studyWait(Date.now()-t);
-   n[key]=(n[key]||0)+1;
-   log('AI_STYLE_SUCCESS',{item:look.code,req,visible:'#out .look'});
-   gen.textContent='Generate another look';
+   log('AI_STYLE_SUCCESS',{item:set[0].code,req,visible:'#out .look'});
+   gen.textContent='Generate again';
   }catch{
+   set=null;
    out.innerHTML='<p class="err" role="alert">The look could not be generated. Please choose Retry.</p>';
    gen.textContent='Retry';
    window.studyWait&&window.studyWait(Date.now()-t);
-   log('AI_STYLE_ERROR',{item:look.code,req,error:true,feature:'AI_STYLE_SUCCESS'});
+   log('AI_STYLE_ERROR',{item:next[0].code,req,error:true,feature:'AI_STYLE_SUCCESS'});
   }finally{busy=false;gen.disabled=false;}
  }
  gen.onclick=run;draw();

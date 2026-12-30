@@ -1,41 +1,37 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital Product Passport</title>
-    <link rel="stylesheet" href="styles.css?v=s1">
-<script src="../condition.js?v=s1"></script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>Digital Product Passport</title>
+ <link rel="stylesheet" href="../landing.css?v=s3">
+ <link rel="stylesheet" href="home.css?v=s2">
+ <script src="../condition.js?v=s1"></script>
 </head>
 <body data-view="DPP_OPEN" data-content=".main-nav">
-    <div class="container">
-        <p class="brand-line">MAISON AVELUNE</p>
-        <div class="product-display">
-            <div class="product-image">
-                <img src="images/sage/jacket-main.jpg" alt="TECH SHELL JACKET" id="productImage">
-            </div>
-        </div>
-        
-        <div class="product-info">
-            <h1>TECH SHELL JACKET</h1>
-            <h2 class="product-name">Technical Performance Jacket - Knit & Woven Hybrid</h2>
-            <p class="product-code">TJ2024001</p>
-        </div>
-
-        <h2 class="section-title">My Digital Passport</h2>
-        <p class="section-text">Access information and resources associated with your Maison Avelune jacket.</p>
-        <nav class="main-nav" aria-label="Product information">
-            <a href="basic-info.html" class="nav-btn">Product Info</a>
-            <a href="authentication.html" class="nav-btn">Authentication</a>
-            <a href="care.html" class="nav-btn">Care Guide</a>
-            <a href="sustainability.html" class="nav-btn">Sustainability</a>
-            <a href="traceability.html" class="nav-btn">Supply Chain</a>
-            <a href="3d-view.html" class="nav-btn">Digital Twin</a>
-        </nav>
-        <div id="services"></div>
-        <a href="../index.html" class="atelier-return">← Return to My Product</a>
-    </div>
-    <script src="services-nav.js?v=s1"></script>
-    <script src="../study.js?v=s1"></script>
+ <header class="masthead"><span class="brand"><span class="brand-mark" aria-hidden="true">m</span>Maison Avelune</span><span class="crumb">My Product | Digital Passport</span></header>
+ <main class="passport">
+  <aside class="item">
+   <img src="../assets/details/front.webp" alt="TECH SHELL JACKET in sage green">
+   <h1>TECH SHELL JACKET</h1>
+   <p>Technical Performance Jacket<br>Knit &amp; Woven Hybrid</p>
+   <p class="code">TJ2024001</p>
+   <a href="../index.html" class="atelier-return">← Return to My Product</a>
+  </aside>
+  <div class="modules">
+   <section class="glass"><h2>My Digital Passport</h2><p>Access information and resources associated with your Maison Avelune jacket.</p>
+    <nav class="main-nav" aria-label="Product information">
+     <a href="basic-info.html" class="nav-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg></span><strong>Product Info</strong><small>Materials, composition and specifications</small></a>
+     <a href="authentication.html" class="nav-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><strong>Authentication</strong><small>Product identification and authenticity</small></a>
+     <a href="care.html" class="nav-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8c2-2 4 0 6-1s4-1 6 0 4 1 6 0l-2 11H5z"/><path d="M8 13h8"/></svg></span><strong>Care Guide</strong><small>Cleaning, maintaining and storing</small></a>
+     <a href="sustainability.html" class="nav-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-9 5-14 14-14 0 9-5 14-14 14z"/><path d="M5 19l8-8"/></svg></span><strong>Sustainability</strong><small>Environmental footprint of your jacket</small></a>
+     <a href="traceability.html" class="nav-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.500 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h6.500"/></svg></span><strong>Supply Chain</strong><small>Where it was produced and sourced</small></a>
+     <a href="3d-view.html" class="nav-btn"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.500 8-4.500M12 12v9"/></svg></span><strong>Digital Twin</strong><small>A digital view of your jacket</small></a>
+    </nav></section>
+   <div id="services"></div>
+  </div>
+ </main>
+ <script src="services-nav.js?v=s2"></script>
+ <script src="../study.js?v=s2"></script>
 </body>
-</html> 
+</html>

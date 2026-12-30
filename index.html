@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Maison Avelune</title>
- <link rel="stylesheet" href="landing.css?v=s1">
+ <link rel="stylesheet" href="landing.css?v=s3">
  <script src="condition.js?v=s1"></script>
 </head>
 <body>
@@ -13,7 +13,7 @@
   <section class="welcome">
    <h1>Welcome to Maison Avelune</h1>
    <p>Your jacket. Your digital passport.</p>
-   <img class="model" src="assets/avatar-female.png" alt="Model wearing the TECH SHELL JACKET">
+   <img class="jacket" src="assets/details/front.webp" alt="TECH SHELL JACKET in sage green">
   </section>
   <section class="card" aria-labelledby="itemName">
    <div class="film"><video id="jacketVideo" autoplay muted loop playsinline poster="assets/jacket-frame-1.jpg" aria-label="Film of the sage green jacket"><source src="assets/hemp-shell-jacket.mp4" type="video/mp4"></video><button type="button" id="videoToggle" aria-label="Pause film">Ⅱ</button></div>
@@ -30,6 +30,6 @@
  b.onclick=()=>{if(v.paused)v.play().catch(()=>{});else v.pause();};v.onplay=label;v.onpause=label;
  if(matchMedia('(prefers-reduced-motion: reduce)').matches)v.pause();})();
  </script>
- <script src="study.js?v=s1"></script>
+ <script src="study.js?v=s2"></script>
 </body>
 </html>
