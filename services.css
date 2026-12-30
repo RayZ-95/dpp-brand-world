@@ -17,3 +17,5 @@ button{font:inherit;color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid #b95b43;outline-offset:3px}
 @media(max-width:760px){.look{grid-template-columns:1fr}.photo{height:400px}}
 .thumbs{display:flex;gap:10px;margin-top:20px}.thumb{border:2px solid transparent;border-radius:12px;background:#fff;padding:4px 4px 6px;cursor:pointer;font-size:.85rem}.thumb[aria-pressed=true]{border-color:#2b3a33}.thumb img{width:84px;height:200px;object-fit:cover;object-position:top;border-radius:8px}.thumb span{display:block;margin-top:5px}
+
+.photo.scene{height:auto;max-height:640px;object-fit:cover}.rowlink img[src$=".webp"]{object-fit:cover;border-radius:10px}
