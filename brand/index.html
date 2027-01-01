@@ -4,7 +4,7 @@
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <title>Same brand</title>
- <link rel="stylesheet" href="brand.css?v=s2">
+ <link rel="stylesheet" href="brand.css?v=s3">
 <script src="../condition.js?v=s1"></script>
 </head>
 <body data-page="recs">
@@ -12,8 +12,9 @@
  <main class="wrap">
   <p class="kicker">SAME-BRAND RECOMMENDATIONS</p>
   <p>Complementary pieces, selected by our styling team to wear with the TECH SHELL JACKET.</p>
-  <h1 id="men">Men</h1>
-  <div class="grid">
+  <section class="group">
+   <button class="group-bar" type="button" id="men" aria-expanded="false" aria-controls="men-grid">Man<span aria-hidden="true">+</span></button>
+   <div class="grid" id="men-grid" hidden>
    <a class="piece" href="shirt.html"><img src="../assets/brand/shirt.png" alt=""><div><strong>Black Camp-Collar Shirt</strong><span>$1,150</span></div></a>
    <a class="piece" href="bermuda.html"><img src="../assets/brand/bermuda.png" alt=""><div><strong>Navy Cargo Bermuda</strong><span>$1,280</span></div></a>
    <a class="piece" href="vest.html"><img src="../assets/brand/vest.png" alt=""><div><strong>Charcoal Utility Vest</strong><span>$1,450</span></div></a>
@@ -32,10 +33,11 @@
    <a class="piece" href="m-grey-joggers.html"><img class="worn" src="../assets/brand/m-grey-joggers.webp" alt="" loading="lazy"><div><strong>Light-Grey Joggers</strong><span>$980</span></div></a>
    <a class="piece" href="m-striped-polo.html"><img class="worn" src="../assets/brand/m-striped-polo.webp" alt="" loading="lazy"><div><strong>Blue Stripe Polo Knit</strong><span>$940</span></div></a>
    <a class="piece" href="m-grey-jeans.html"><img class="worn" src="../assets/brand/m-grey-jeans.webp" alt="" loading="lazy"><div><strong>Washed-Grey Jeans</strong><span>$990</span></div></a>
-  </div>
-  
-  <h1 id="women" style="margin-top:44px">Women</h1>
-  <div class="grid">
+   </div>
+  </section>
+  <section class="group">
+   <button class="group-bar" type="button" id="women" aria-expanded="false" aria-controls="women-grid">Woman<span aria-hidden="true">+</span></button>
+   <div class="grid" id="women-grid" hidden>
    <a class="piece" href="w-bootcut.html"><img src="../assets/brand/w-bootcut.png" alt=""><div><strong>Graphite Soft-Bootcut Trousers</strong><span>$1,250</span></div></a>
    <a class="piece" href="w-leggings.html"><img src="../assets/brand/w-leggings.png" alt=""><div><strong>Espresso 7/8 Leggings</strong><span>$850</span></div></a>
    <a class="piece" href="w-zipneck.html"><img src="../assets/brand/w-zipneck.png" alt=""><div><strong>Ivory Cobalt Zip-Neck</strong><span>$980</span></div></a>
@@ -54,8 +56,25 @@
    <a class="piece" href="w-denim-shorts.html"><img class="worn" src="../assets/brand/w-denim-shorts.webp" alt="" loading="lazy"><div><strong>Mid-Blue Denim Shorts</strong><span>$860</span></div></a>
    <a class="piece" href="w-halter.html"><img class="worn" src="../assets/brand/w-halter.webp" alt="" loading="lazy"><div><strong>Dusty-Rose Halter Top</strong><span>$590</span></div></a>
    <a class="piece" href="w-ivory-cargos.html"><img class="worn" src="../assets/brand/w-ivory-cargos.webp" alt="" loading="lazy"><div><strong>Ivory Drawstring Trousers</strong><span>$1,120</span></div></a>
-  </div>
+   </div>
+  </section>
  </main>
+ <script>
+ (()=>{
+  const open=(id,on)=>{
+   const btn=document.getElementById(id),grid=document.getElementById(id+'-grid');
+   if(!btn||!grid)return;
+   btn.setAttribute('aria-expanded',on?'true':'false');
+   btn.querySelector('span').textContent=on?'−':'+';
+   grid.hidden=!on;
+  };
+  document.querySelectorAll('.group-bar').forEach(btn=>{
+   btn.addEventListener('click',()=>open(btn.id,btn.getAttribute('aria-expanded')!=='true'));
+  });
+  const hash=location.hash.replace('#','');
+  if(hash==='men'||hash==='women')open(hash,true);
+ })();
+ </script>
  <script src="../study.js?v=s3"></script>
 </body>
 </html>
