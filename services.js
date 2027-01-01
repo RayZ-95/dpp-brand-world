@@ -39,7 +39,7 @@ const loaded=box=>Promise.all([...box.querySelectorAll('img')].map(i=>i.complete
 /* ---------- Same-Brand Styling ---------- */
 function styling(){
  let who=0,occ=-1,turn=0;
- view.innerHTML='<p class="kicker">MAISON AVELUNE</p><h1>Same-Brand Styling</h1><p>Outfits selected by our styling team to wear with your jacket.</p><div class="panel"><div id="ctl"></div><div id="out" aria-live="polite"></div></div>';
+ view.innerHTML='<p class="kicker">MAISON AVELUNE</p><h1>Brand-Curated Styling</h1><p>Outfits selected by our styling team to wear with your jacket.</p><div class="panel"><div id="ctl"></div><div id="out" aria-live="polite"></div></div>';
  const ctl=document.getElementById('ctl'),out=document.getElementById('out');
  const draw=()=>{ctl.innerHTML=chips('Styling for',PEOPLE,who)+chips('Occasion',OCCASIONS,occ);if(occ<0)out.innerHTML='<p class="hint">Choose an occasion to see the suggested outfit.</p>';};
  async function open(){

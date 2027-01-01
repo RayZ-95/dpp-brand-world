@@ -12,7 +12,7 @@ const TASKS=[
  ['CARE_VIEW','Review the Care Guide','passport/care.html'],
  ['SUST_VIEW','Review Sustainability','passport/sustainability.html'],
  ['RESALE_VIEW','Open Resale and select your jacket','resale/index.html'],
- ['STYLE_VIEW','Choose an outfit in Same-Brand Styling','services.html#styling'],
+ ['STYLE_VIEW','Choose an outfit in Brand-Curated Styling','services.html#styling'],
  ['REC_VIEW','Open one item in Same-Brand Recommendations','brand/index.html'],
  ['AI_STYLE_SUCCESS','Generate a look in AI Styling Studio','services.html#studio'],
  ['AI_ASK_SUCCESS','Select a question in Ask AI and read the answer','services.html#ask']
