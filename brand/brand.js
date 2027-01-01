@@ -1,5 +1,11 @@
 (() => {
 'use strict';
+const aiPieces=new Set(['w-turtleneck','w-wide-trousers','w-striped-shirt','w-midi-skirt','w-half-zip','w-run-shorts','w-rib-tank','w-wrap-skort','w-print-tee','w-denim-shorts','w-halter','w-ivory-cargos','m-turtleneck','m-pleated-trousers','m-brown-shirt','m-brown-trousers','m-rib-top','m-cargo-shorts','m-resort-shirt','m-pleated-shorts','m-yellow-tee','m-grey-joggers','m-striped-polo','m-grey-jeans']);
+const pieceHost=document.getElementById('dpp');
+if(window.STUDY&&window.STUDY.v==='b'&&pieceHost&&aiPieces.has(pieceHost.dataset.id)){
+ location.replace((window.carryVersion|| (x=>x))('index.html'));
+ return;
+}
 const products = {
  shirt: {
   id:'CS2026101', name:'Black Camp-Collar Shirt', line:'Technical Camp-Collar Shirt', color:'Black', price:'$1,150', weight:'265g',

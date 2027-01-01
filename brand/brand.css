@@ -92,3 +92,4 @@ dd{margin:0}
 .group .grid{margin-top:0;padding:14px;border:1px solid #ffffffc7;border-top:0;border-radius:0 0 18px 18px;background:#f4f7f5aa}
 .group .grid[hidden]{display:none}
 .group-bar:focus-visible{outline:3px solid #b95b43;outline-offset:3px}
+html[data-version="a"] .piece[data-ai],html[data-version="b"] .piece[data-ai]{display:none}
